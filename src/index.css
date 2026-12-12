@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Silkscreen", "Chakra Petch", sans-serif;
+  --font-sans: "Chakra Petch", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #090B10;
+    color: #F1EDE4;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-frame {
+  border: 2px solid #090A0F;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.pixel-frame-gold {
+  border: 2px solid #EAB308;
+  box-shadow:
+    0 0 0 2px #090A0F,
+    inset 0 2px 0 rgba(254, 240, 138, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.65),
+    0 6px 18px rgba(0, 0, 0, 0.65);
+}
+
+.pixel-btn {
+  border: 2px solid #090A0F;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+    0 3px 0 #090A0F;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 1px 0 #090A0F;
+}
+
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@keyframes floatDamage {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -12px) scale(1.12);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -34px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -48px) scale(0.95);
+  }
+}
+
+.animate-float-damage {
+  animation: floatDamage 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cutInSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  14% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  86% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+.animate-cutin {
+  animation: cutInSlide 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroDashAttack {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  35% {
+    transform: translateX(52px) translateY(-6px) scale(1.12);
+  }
+  65% {
+    transform: translateX(58px) translateY(0) scale(1.12);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-hero-attack {
+  animation: heroDashAttack 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes enemyDashAttack {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  35% {
+    transform: translateX(-52px) translateY(-6px) scale(1.12);
+  }
+  65% {
+    transform: translateX(-58px) translateY(0) scale(1.12);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-enemy-attack {
+  animation: enemyDashAttack 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes skillLeap {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-22px) scale(1.16);
+  }
+  75% {
+    transform: translateY(-16px) scale(1.14);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-skill-leap {
+  animation: skillLeap 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hitShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-hit-shake {
+  animation: hitShake 0.38s ease-out;
+}
+
+@keyframes vfxImpact {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+.animate-vfx-impact {
+  animation: vfxImpact 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes summonOrbCharge {
+  0% {
+    transform: scale(0.85) rotate(0deg);
+    filter: brightness(0.95);
+  }
+  50% {
+    transform: scale(1.08) rotate(180deg);
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: scale(0.92) rotate(360deg);
+    filter: brightness(1.1);
+  }
+}
+
+.animate-summon-orb {
+  animation: summonOrbCharge 1.05s linear infinite;
+}
+
+@keyframes summonCardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.72) rotateY(75deg);
+    filter: brightness(1.8);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05) rotateY(0deg);
+    filter: brightness(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateY(0deg);
+    filter: brightness(1);
+  }
+}
+
+.animate-summon-card {
+  animation: summonCardReveal 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes summonChargeFill {
+  0% {
+    width: 6%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-summon-fill {
+  animation: summonChargeFill 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wishMeteorFall {
+  0% {
+    opacity: 0;
+    transform: translate(110px, -110px) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(45px, -45px) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-15px, 15px) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-55px, 55px) scale(2.1);
+  }
+}
+
+.animate-wish-meteor {
+  animation: wishMeteorFall 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wishSkyFlash {
+  0%, 65% {
+    opacity: 0;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-wish-flash {
+  animation: wishSkyFlash 1.1s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-damage,
+  .animate-cutin,
+  .animate-hero-attack,
+  .animate-enemy-attack,
+  .animate-skill-leap,
+  .animate-hit-shake,
+  .animate-vfx-impact,
+  .animate-summon-orb,
+  .animate-summon-card,
+  .animate-summon-fill,
+  .animate-wish-meteor,
+  .animate-wish-flash {
+    animation-duration: 0.15s;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C3140;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #EAB308;
+}
