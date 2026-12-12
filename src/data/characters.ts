@@ -1,4 +1,5 @@
 import { CharacterDefinition, EquipSlot, Rarity, StageDefinition } from '../types/game';
+import citadelArenaBg from '../assets/images/pixel_arena_citadel_1797089478934.jpg';
 
 export const RARITY_BASE_STATS: Record<Rarity, { hp: number; atk: number; def: number; spd: number }> = {
   R: { hp: 900, atk: 100, def: 60, spd: 90 },
@@ -991,7 +992,7 @@ export const STAGES: StageDefinition[] = [
     id: '1-1',
     chapter: 'Chapter 1',
     name: '1-1 · Sunlit Meadow',
-    backgroundImage: '/assets/stages/bg_meadow.png',
+    backgroundImage: './assets/stages/bg_meadow.png',
     recommendedPower: 900,
     isBossStage: false,
     chaosAnomaly: {
@@ -1036,7 +1037,7 @@ export const STAGES: StageDefinition[] = [
     id: '1-2',
     chapter: 'Chapter 1',
     name: '1-2 · Misty Dark Forest',
-    backgroundImage: '/assets/stages/bg_dark_forest.png',
+    backgroundImage: './assets/stages/bg_dark_forest.png',
     recommendedPower: 2400,
     isBossStage: false,
     chaosAnomaly: {
@@ -1094,7 +1095,7 @@ export const STAGES: StageDefinition[] = [
     id: '1-3',
     chapter: 'Chapter 1',
     name: '1-3 · Canopy Dread Boss',
-    backgroundImage: '/assets/stages/bg_dark_forest.png',
+    backgroundImage: './assets/stages/bg_dark_forest.png',
     recommendedPower: 4200,
     isBossStage: true,
     chaosAnomaly: {
@@ -1139,7 +1140,7 @@ export const STAGES: StageDefinition[] = [
     id: '1-4',
     chapter: 'Chapter 2',
     name: '2-1 · Obsidian Citadel',
-    backgroundImage: '/src/assets/images/pixel_arena_citadel_1797089478934.jpg',
+    backgroundImage: citadelArenaBg,
     recommendedPower: 7200,
     isBossStage: false,
     chaosAnomaly: {
@@ -1198,7 +1199,7 @@ export const STAGES: StageDefinition[] = [
     id: '1-5',
     chapter: 'Chapter 2',
     name: '2-2 · Golden Throne Boss',
-    backgroundImage: '/src/assets/images/pixel_arena_citadel_1797089478934.jpg',
+    backgroundImage: citadelArenaBg,
     recommendedPower: 11000,
     isBossStage: true,
     chaosAnomaly: {

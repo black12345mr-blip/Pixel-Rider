@@ -5,6 +5,7 @@ import { PlayerSaveState } from '../types/game';
 import { computeTeamPower } from '../utils/gameLogic';
 import { soundFx } from '../utils/soundFx';
 import { PixelSprite } from './PixelSprite';
+import homeSanctumBg from '../assets/images/pixel_home_sanctum_1797089478712.jpg';
 
 interface TitleScreenProps {
   save: PlayerSaveState;
@@ -31,7 +32,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
     <div className="relative min-h-[100dvh] w-full overflow-hidden bg-[#090B10] flex flex-col justify-between select-none">
       {/* Full-bleed Pixel Art Sanctum Backdrop */}
       <img
-        src="/src/assets/images/pixel_home_sanctum_1797089478712.jpg"
+        src={homeSanctumBg}
         alt="Pixel Rider Title Sanctum"
         referrerPolicy="no-referrer"
         className="absolute inset-0 w-full h-full object-cover pixelated opacity-70"
@@ -168,7 +169,13 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 </p>
               </div>
               <div>
-                <div className="font-semibold text-[#F1EDE4]">2. วิธี Deploy ขึ้น Vercel</div>
+                <div className="font-semibold text-[#F1EDE4]">2. วิธี Deploy ขึ้น GitHub Pages</div>
+                <p className="mt-1 text-xs text-slate-400">
+                  Push โค้ด (รวมโฟลเดอร์ <code className="text-amber-300">.github/workflows</code>) ขึ้น GitHub → ไปที่ Settings → Pages → เปลี่ยน Source เป็น <code className="text-amber-300">GitHub Actions</code> เพื่อ build ไฟล์ <code className="text-amber-300">dist</code> อัตโนมัติ (ห้ามใช้ Deploy from branch โดยไม่ build เพราะไฟล์ .tsx จะเปิดไม่ได้)
+                </p>
+              </div>
+              <div>
+                <div className="font-semibold text-[#F1EDE4]">3. วิธี Deploy ขึ้น Vercel</div>
                 <p className="mt-1 text-xs text-slate-400">
                   Push โค้ดขึ้น GitHub → Import ใน Vercel (Preset: Vite, Build: <code className="text-amber-300">npm run build</code>, Output: <code className="text-amber-300">dist</code>) แล้วกด Deploy
                 </p>
